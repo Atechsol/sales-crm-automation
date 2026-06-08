@@ -1,0 +1,20 @@
+{
+    "reminder_defaults": {
+        "interval_hours": 24,
+        "channel": "email"
+    },
+    "statuses": [
+        "new",
+        "contacted",
+        "qualified",
+        "proposal",
+        "review",
+        "won",
+        "lost"
+    ],
+    "column_mappings": {
+        "full_name": "name",
+        "email_address": "email",
+        "organisation": "company"
+    }
+}

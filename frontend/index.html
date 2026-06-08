@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LeadCRM</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <div id="root"></div>
+
+    <!-- React -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script>
+        var useState = React.useState;
+        var useEffect = React.useEffect;
+        var useRef = React.useRef;
+        var useCallback = React.useCallback;
+        var useContext = React.useContext;
+        var createContext = React.createContext;
+    </script>
+
+    <!-- Layer 6: core (no deps on other JS files) -->
+    <script src="api.js?v=5"></script>
+    <script src="store.js?v=5"></script>
+
+    <!-- Layer 7: views (depend on store + api) -->
+    <script src="toast.js?v=5"></script>
+    <script src="reminder-panel.js?v=5"></script>
+    <script src="review-modal.js?v=5"></script>
+    <script src="lead-detail.js?v=5"></script>
+    <script src="leads-table.js?v=5"></script>
+    <script src="import-panel.js?v=5"></script>
+
+    <!-- Layer 8: app entry (depends on all views) -->
+    <script src="app.js?v=5"></script>
+</body>
+
+</html>
