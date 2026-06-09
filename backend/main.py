@@ -4,7 +4,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from contextlib import asynccontextmanager
 import os
 
-from .routers import leads, import_leads, reminders, review
+from .routers import leads, import_leads, reminders, review, webhook
 from .scheduler import start as start_scheduler, stop as stop_scheduler
 from .notifier import register_ws, unregister_ws
 
@@ -29,6 +29,7 @@ app.include_router(leads.router)
 app.include_router(import_leads.router)
 app.include_router(reminders.router)
 app.include_router(review.router)
+app.include_router(webhook.router)
 
 
 @app.websocket("/ws/notifications")
