@@ -1,10 +1,14 @@
 from apscheduler.schedulers.asyncio import AsyncIOScheduler
 from datetime import datetime, timedelta
+import os
 from .database import get_client
 from .notifier import fire_reminder
+from .sheets import poll_sheet
 
 scheduler = AsyncIOScheduler()
 db = get_client()
+
+SHEET_URL = os.environ.get("GOOGLE_SHEET_URL", "")
 
 
 async def _check_reminders():
@@ -32,8 +36,16 @@ async def _check_reminders():
             print(f"[scheduler] Error firing reminder {reminder['id']}: {e}")
 
 
+def _poll_sheet():
+    if SHEET_URL:
+        poll_sheet(SHEET_URL)
+
+
 def start():
     scheduler.add_job(_check_reminders, "interval", minutes=1, id="reminder_check")
+    if SHEET_URL:
+        scheduler.add_job(_poll_sheet, "interval", minutes=5, id="sheet_poll")
+        print("[scheduler] Sheet polling enabled — every 5 min")
     scheduler.start()
     print("[scheduler] Started — checking reminders every 60s")
 
