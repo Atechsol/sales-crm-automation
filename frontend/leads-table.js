@@ -1,14 +1,13 @@
 function LeadsTable() {
-    const { leads, fetchLeads, loading, selectedLead, setSelectedLead, setView } = window.useStore();
+    const { leads, fetchLeads, loading, selectedLead, setSelectedLead, setView, statusCounts, fetchStatusCounts } = window.useStore();
     const [filters, setFilters] = useState({ status: '', search: '' });
 
-    useEffect(() => { fetchLeads(filters); }, [filters]);
+    useEffect(() => {
+        fetchLeads(filters);
+        fetchStatusCounts();
+    }, [filters]);
 
     const setFilter = (k, v) => setFilters(f => ({ ...f, [k]: v }));
-
-    const stats = STATUS_ORDER.map(s => ({
-        s, count: leads.filter(l => l.status === s).length
-    }));
 
     return React.createElement('div', null,
         React.createElement('div', { className: 'flex items-center justify-between', style: { marginBottom: 16 } },
@@ -20,13 +19,13 @@ function LeadsTable() {
         ),
 
         React.createElement('div', { className: 'stat-row' },
-            stats.map(({ s, count }) =>
+            STATUS_ORDER.map(s =>
                 React.createElement('div', {
                     key: s, className: 'stat',
                     style: { cursor: 'pointer', borderColor: filters.status === s ? `var(--${s})` : '' },
                     onClick: () => setFilter('status', filters.status === s ? '' : s),
                 },
-                    React.createElement('div', { className: 'stat-num', style: { color: `var(--${s})` } }, count),
+                    React.createElement('div', { className: 'stat-num', style: { color: `var(--${s})` } }, statusCounts[s] || 0),
                     React.createElement('div', { className: 'stat-label' }, s),
                 )
             )
@@ -34,7 +33,7 @@ function LeadsTable() {
 
         React.createElement('div', { className: 'filters' },
             React.createElement('input', {
-                placeholder: 'Search by name…',
+                placeholder: 'Search by name...',
                 value: filters.search,
                 onChange: e => setFilter('search', e.target.value),
             }),
@@ -45,8 +44,11 @@ function LeadsTable() {
                 React.createElement('option', { value: '' }, 'All statuses'),
                 STATUS_ORDER.map(s => React.createElement('option', { key: s, value: s }, s)),
             ),
-            React.createElement('button', { className: 'btn btn-ghost btn-sm', onClick: () => fetchLeads(filters) },
-                loading ? React.createElement('span', { className: 'spin' }, '⟳') : '⟳ Refresh'
+            React.createElement('button', {
+                className: 'btn btn-ghost btn-sm',
+                onClick: () => { fetchLeads(filters); fetchStatusCounts(); }
+            },
+                loading ? React.createElement('span', { className: 'spin' }, '|') : 'Refresh'
             ),
         ),
 
@@ -64,7 +66,7 @@ function LeadsTable() {
                         ? React.createElement('tr', null,
                             React.createElement('td', { colSpan: 7 },
                                 React.createElement('div', { className: 'empty' },
-                                    React.createElement('div', { className: 'empty-icon' }, '📋'),
+                                    React.createElement('div', { className: 'empty-icon' }, '—'),
                                     React.createElement('div', null, 'No leads found'),
                                 )
                             )
@@ -76,9 +78,9 @@ function LeadsTable() {
                                 onClick: () => setSelectedLead(lead),
                             },
                                 React.createElement('td', null,
-                                    React.createElement('strong', null, lead.name)
+                                    React.createElement('span', { style: { fontWeight: 500 } }, lead.name)
                                 ),
-                                React.createElement('td', null, lead.company),
+                                React.createElement('td', { style: { color: 'var(--muted)' } }, lead.company || '—'),
                                 React.createElement('td', { style: { color: 'var(--muted)' } }, lead.email),
                                 React.createElement('td', { style: { color: 'var(--muted)' } }, lead.phone || '—'),
                                 React.createElement('td', null,

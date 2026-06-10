@@ -30,7 +30,7 @@ function ReviewModal({ lead, onClose, onDone }) {
             await window.API.resolveReview(lead.id, offer.id, { accepted });
             addToast(
                 accepted ? 'success' : 'error',
-                accepted ? '🏆 Deal won!' : 'Lead marked lost',
+                accepted ? 'Deal won!' : 'Lead marked lost',
                 lead.name,
             );
             onDone();
@@ -42,7 +42,7 @@ function ReviewModal({ lead, onClose, onDone }) {
     return React.createElement('div', { className: 'modal-overlay', onClick: e => e.target === e.currentTarget && onClose() },
         React.createElement('div', { className: 'modal' },
 
-            React.createElement('div', { className: 'modal-title' }, '🔍 Pre-Loss Review'),
+            React.createElement('div', { className: 'modal-title' }, 'Pre-Loss Review'),
             React.createElement('p', { style: { color: 'var(--muted)', fontSize: 13, marginBottom: 20 } },
                 `Before marking ${lead.name} as lost, log any revised offer or terms. The lead moves to Review status while awaiting a decision.`
             ),
@@ -82,14 +82,14 @@ function ReviewModal({ lead, onClose, onDone }) {
                 : React.createElement('div', null,
                     React.createElement('div', { className: 'card', style: { background: 'var(--bg3)' } },
                         offer.counter_price && React.createElement('div', { style: { marginBottom: 8 } },
-                            '💰 Counter price: ',
+                            'Counter price: ',
                             React.createElement('strong', null, `₹${Number(offer.counter_price).toLocaleString()}`)
                         ),
                         offer.revised_terms && React.createElement('div', { style: { marginBottom: 8 } },
-                            '📋 Terms: ', React.createElement('span', { style: { color: 'var(--muted)' } }, offer.revised_terms)
+                            'Terms: ', React.createElement('span', { style: { color: 'var(--muted)' } }, offer.revised_terms)
                         ),
                         offer.offer_expiry && React.createElement('div', null,
-                            '⏰ Expires: ', new Date(offer.offer_expiry).toLocaleString()
+                            'Expires: ', new Date(offer.offer_expiry).toLocaleString()
                         ),
                     ),
                     React.createElement('p', { style: { fontSize: 13, color: 'var(--muted)', marginBottom: 16 } },
@@ -100,11 +100,11 @@ function ReviewModal({ lead, onClose, onDone }) {
                         React.createElement('button', {
                             className: 'btn btn-danger', disabled: saving,
                             onClick: () => resolve(false),
-                        }, '❌ Rejected — Mark Lost'),
+                        }, 'Rejected — Mark Lost'),
                         React.createElement('button', {
                             className: 'btn btn-success', disabled: saving,
                             onClick: () => resolve(true),
-                        }, '✅ Accepted — Mark Won'),
+                        }, 'Accepted — Mark Won'),
                     ),
                 )
         )
