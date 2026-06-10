@@ -15,6 +15,15 @@ router = APIRouter(prefix="/leads", tags=["leads"])
 db = get_client()
 
 
+@router.get("/status-counts")
+def status_counts():
+    counts = {}
+    for status in LeadStatus:
+        res = db.table("leads").select("id", count="exact").eq("status", status.value).execute()
+        counts[status.value] = res.count or 0
+    return counts
+
+
 @router.get("", response_model=list[LeadOut])
 def list_leads(
     status: Optional[LeadStatus] = Query(None),

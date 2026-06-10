@@ -3,6 +3,7 @@ const BASE = '';
 window.API = {
     // Leads
     getLeads: (params = {}) => get('/leads', params),
+    getStatusCounts: () => get('/leads/status-counts'),
     getLead: (id) => get(`/leads/${id}`),
     createLead: (data) => post('/leads', data),
     updateLead: (id, data) => patch(`/leads/${id}`, data),
