@@ -1,5 +1,6 @@
 
 const Store = createContext(null);
+let _toastSeq = 0;
 
 function StoreProvider({ children }) {
     const [leads, setLeads] = useState([]);
@@ -43,7 +44,7 @@ function StoreProvider({ children }) {
 
     // ── Toasts ─────────────────────────────────────────────────────────────────
     const addToast = useCallback((type, title, message = '') => {
-        const id = Date.now();
+        const id = Date.now() + '_' + (++_toastSeq);
         setToasts(prev => [...prev, { id, type, title, message }]);
         setTimeout(() => setToasts(prev => prev.filter(t => t.id !== id)), 5000);
     }, []);
