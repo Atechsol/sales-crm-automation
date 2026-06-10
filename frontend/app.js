@@ -6,7 +6,7 @@ function App() {
 
     return React.createElement('div', { id: 'root' },
         React.createElement('nav', { className: 'nav' },
-            React.createElement('span', { className: 'nav-logo' }, '⚡ LeadCRM'),
+            React.createElement('span', { className: 'nav-logo' }, 'LeadCRM'),
             React.createElement('button', {
                 className: `nav-btn ${view === 'leads' ? 'active' : ''}`,
                 onClick: () => setView('leads'),
@@ -16,7 +16,7 @@ function App() {
                 onClick: () => setView('import'),
             }, 'Import'),
             React.createElement('div', { className: 'nav-right' },
-                React.createElement('span', { style: { fontSize: 12, color: 'var(--muted)' } }, '● Live'),
+                React.createElement('span', { style: { fontSize: 12, color: 'var(--won)', fontWeight: 500 } }, 'Live'),
             ),
         ),
 

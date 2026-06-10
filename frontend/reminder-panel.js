@@ -83,9 +83,9 @@ function ReminderPanel({ lead }) {
                             ),
                             React.createElement('div', { className: 'flex gap-8' },
                                 React.createElement('button', { className: 'btn btn-ghost btn-sm', onClick: () => toggle(r) },
-                                    r.is_active ? '⏸ Pause' : '▶ Resume'
+                                    r.is_active ? 'Pause' : 'Resume'
                                 ),
-                                React.createElement('button', { className: 'btn btn-danger btn-sm', onClick: () => remove(r) }, '🗑'),
+                                React.createElement('button', { className: 'btn btn-danger btn-sm', onClick: () => remove(r) }, 'Remove'),
                             )
                         ),
                         React.createElement('div', { style: { fontSize: 11, color: 'var(--muted)', marginTop: 6 } },
