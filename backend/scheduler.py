@@ -1,5 +1,6 @@
 from apscheduler.schedulers.asyncio import AsyncIOScheduler
 from datetime import datetime, timedelta
+import asyncio
 import os
 from .database import get_client
 from .notifier import fire_reminder
@@ -13,8 +14,8 @@ SHEET_URL = os.environ.get("GOOGLE_SHEET_URL", "")
 
 async def _check_reminders():
     now = datetime.utcnow().isoformat()
-    due = (
-        db.table("reminders")
+    due = await asyncio.to_thread(
+        lambda: db.table("reminders")
         .select("*")
         .eq("is_active", True)
         .lte("next_due_at", now)
@@ -26,19 +27,21 @@ async def _check_reminders():
             await fire_reminder(reminder)
             interval = reminder.get("interval_hours", 24)
             next_due = (datetime.utcnow() + timedelta(hours=interval)).isoformat()
-            db.table("reminders").update(
-                {
-                    "last_fired_at": datetime.utcnow().isoformat(),
-                    "next_due_at": next_due,
-                }
-            ).eq("id", reminder["id"]).execute()
+            await asyncio.to_thread(
+                lambda r=reminder, nd=next_due: db.table("reminders").update(
+                    {
+                        "last_fired_at": datetime.utcnow().isoformat(),
+                        "next_due_at": nd,
+                    }
+                ).eq("id", r["id"]).execute()
+            )
         except Exception as e:
             print(f"[scheduler] Error firing reminder {reminder['id']}: {e}")
 
 
-def _poll_sheet():
+async def _poll_sheet():
     if SHEET_URL:
-        poll_sheet(SHEET_URL)
+        await asyncio.to_thread(poll_sheet, SHEET_URL)
 
 
 def start():
