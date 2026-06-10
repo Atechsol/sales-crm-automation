@@ -14,9 +14,7 @@ function StoreProvider({ children }) {
     // ── Leads ──────────────────────────────────────────────────────────────────
     const fetchStatusCounts = useCallback(async () => {
         try {
-            const all = await window.API.getLeads({});
-            const counts = {};
-            all.forEach(l => { counts[l.status] = (counts[l.status] || 0) + 1; });
+            const counts = await window.API.getStatusCounts();
             setStatusCounts(counts);
         } catch { }
     }, []);
