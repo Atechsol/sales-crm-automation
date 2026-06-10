@@ -1,8 +1,8 @@
 
 function App() {
-    const { view, setView, leads, selectedLead, fetchLeads, connectWS } = window.useStore();
+    const { view, setView, leads, selectedLead, fetchLeads, fetchStatusCounts, connectWS } = window.useStore();
 
-    useEffect(() => { connectWS(); fetchLeads(); }, []);
+    useEffect(() => { connectWS(); fetchLeads(); fetchStatusCounts(); }, []);
 
     return React.createElement('div', { id: 'root' },
         React.createElement('nav', { className: 'nav' },
